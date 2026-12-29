@@ -1,0 +1,17 @@
+import { getPublishedVideos } from '@/lib/video-library/published';
+import CampaignPlayer from './CampaignPlayer';
+import './watch.css';
+
+export const dynamic = 'force-dynamic';
+export const metadata = {
+  title: 'Your Next Move | CPR Global Prospects',
+  description: 'Discover recruiting, development and exposure opportunities with CPR Global Prospects.',
+  robots: { index: false, follow: false },
+};
+
+export default async function WatchPage() {
+  const videos = await getPublishedVideos().catch(() => []);
+  const matches = videos.filter(v => v.sourceType === 'file' && v.mimeType === 'video/mp4' && v.title === 'CPR Global Prospects | Street Anthem' && v.playbackUrl && v.publicPath && v.publishedAt);
+  const video = matches.length === 1 ? matches[0] : null;
+  return <CampaignPlayer src={video?.playbackUrl ?? null} />;
+}
