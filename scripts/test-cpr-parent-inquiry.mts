@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateParentInquiry } from '../lib/cpr-parent-inquiry.ts';
+const modulePath = '../lib/cpr-parent-inquiry.ts';
+const { validateParentInquiry } = await import(modulePath) as typeof import('../lib/cpr-parent-inquiry');
 
 const good = { guardianName: 'Example Parent', email: 'PARENT@example.invalid', phone: '', graduationYear: '2030', interest: 'Recruiting guidance', guardianConsent: true, website: '' };
 test('accepts valid parent request and normalizes email', () => {
