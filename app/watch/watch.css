@@ -23,3 +23,13 @@
 .cw-unavailable{height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:20px;text-align:center}
 .cpr-watch :focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:700px){.cw-grid{grid-template-columns:minmax(0,1fr);gap:18px}.cw-video{max-width:340px;max-height:58svh}.cw-brand{margin-bottom:12px}.cw-copy{gap:10px}}
+
+.cw-inquiry{max-width:940px;margin:30px auto 0;padding:24px;background:#15161a;border:1px solid #45454b;border-radius:18px;scroll-margin-top:20px}
+.cw-inquiry h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:2rem;margin:0 0 16px}
+.cw-inquiry form{display:grid;gap:14px;max-width:600px}
+.cw-inquiry label{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+.cw-inquiry input:not([type=checkbox]),.cw-inquiry select{width:100%;padding:12px;background:#08090b;color:#fff;border:1px solid #777;border-radius:8px;font:inherit;min-height:44px}
+.cw-inquiry .cw-check{display:flex;align-items:flex-start;gap:10px;font-weight:400;line-height:1.5}
+.cw-inquiry input[type=checkbox]{width:20px;height:20px;flex-shrink:0}
+.cw-inquiry a{color:#fff;text-decoration:underline}
+.cw-inquiry .cw-note{font-size:.8rem;color:#c4c4ca;line-height:1.5}
