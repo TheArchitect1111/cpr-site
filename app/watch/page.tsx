@@ -13,5 +13,6 @@ export default async function WatchPage() {
   const videos = await getPublishedVideos().catch(() => []);
   const matches = videos.filter(v => v.sourceType === 'file' && v.mimeType === 'video/mp4' && v.title === 'CPR Global Prospects | Street Anthem' && v.playbackUrl && v.publicPath && v.publishedAt);
   const video = matches.length === 1 ? matches[0] : null;
-  return <CampaignPlayer src={video?.playbackUrl ?? null} />;
+  const inquiryEnabled = process.env.VERCEL_ENV === 'production' && process.env.CPR_QR_INQUIRY_ENABLED === 'true' && Boolean(process.env.AIRTABLE_TOKEN);
+  return <CampaignPlayer src={video?.playbackUrl ?? null} inquiryEnabled={inquiryEnabled} />;
 }
