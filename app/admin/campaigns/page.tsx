@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { verifyAdminSession } from '@/lib/admin-auth';
+import { readEngagement } from '@/lib/cpr-qr-engagement';
 import '../admin.css';
 
 export const dynamic = 'force-dynamic';
@@ -30,10 +31,16 @@ async function readCampaign() {
 export default async function CampaignAdminPage() {
   const admin = verifyAdminSession((await cookies()).get('cpr_admin_session')?.value || '');
   if (!admin) redirect('/admin/login?next=/admin/campaigns');
-  const rows = await readCampaign().catch(() => null);
+  const [rows, engagement] = await Promise.all([readCampaign().catch(() => null), readEngagement().catch(() => null)]);
   const count = (fn: (f: Record<string, unknown>) => boolean) => rows?.filter(row => fn(row.fields)).length ?? null;
   const clients = count(f => f.Status === 'Client');
   const stats = [
+    ['QR-tagged visits', engagement?.qrVisits ?? null],
+    ['All page visits', engagement?.visit ?? null],
+    ['Video starts', engagement?.play ?? null],
+    ['Video completions', engagement?.complete ?? null],
+    ['Application CTA clicks', engagement?.apply ?? null],
+    ['Parent inquiry CTA clicks', engagement?.inquiry ?? null],
     ['Parent inquiries', rows?.length ?? null],
     ['New inquiries', count(f => !f.Status || f.Status === 'New')],
     ['Contacted', count(f => f.Status === 'Contacted')],
@@ -53,7 +60,8 @@ export default async function CampaignAdminPage() {
       </section>)}
     </div>
     <p>Inquiry-to-client rate: {rows?.length && clients !== null ? (clients / rows.length * 100).toFixed(1) + '%' : 'Unavailable'}</p>
-    <p>Video plays, completions, QR visits and CTA clicks: not connected yet. Provider acceptance is not proof of inbox delivery.</p>
+    <p>Engagement counts are deduplicated per anonymous page session, not unique people. A QR-tagged link may have been shared rather than scanned. Provider acceptance is not proof of inbox delivery.</p>
+    <p>Visit-to-client rate: {engagement?.visit && clients !== null ? (clients / engagement.visit * 100).toFixed(1) + '%' : 'Unavailable'}</p>
     <p>Marketing follow-up requires a separately verified consent, unsubscribe and delivery workflow before activation.</p>
     <a href="https://airtable.com/appvVr6MVrJvEY0YJ/tblMUza0Z4ank8w1X">Manage parent inquiries in CPR's restricted Airtable base</a>
   </main>;
