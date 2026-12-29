@@ -1,0 +1,25 @@
+.cpr-watch{min-height:100svh;background:#08090b;color:#fff;padding:20px max(16px,env(safe-area-inset-left)) 32px;font-family:Inter,Arial,sans-serif}
+.cpr-watch *{box-sizing:border-box}
+.cw-brand{max-width:940px;margin:0 auto 20px;display:flex;align-items:center;gap:12px}
+.cw-brand img{width:76px;max-height:64px;object-fit:contain}
+.cw-brand span,.cw-kicker{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:#e6e6e6}
+.cw-grid{max-width:940px;margin:auto;display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);align-items:center;gap:32px}
+.cw-video{position:relative;border:1px solid #36363a;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:72svh;min-height:200px;width:100%;margin:auto}
+.cw-video video{width:100%;height:100%;display:block;object-fit:contain}
+.cw-overlay{position:absolute;inset:0;background:linear-gradient(180deg,#0003,#000e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:18px}
+.cw-finish{background:#08090bf2}
+.cw-overlay span{font-weight:800;font-size:.8rem;letter-spacing:.12em}
+.cw-overlay h2,.cw-unavailable h2{font-family:'Barlow Condensed',Impact,sans-serif;font-size:2.7rem;line-height:1;margin:0}
+.cpr-watch button,.cw-primary,.cw-secondary{display:block;width:100%;padding:14px 16px;border-radius:10px;font-weight:800;text-align:center;font-size:1rem;text-decoration:none;cursor:pointer;min-height:48px}
+.cpr-watch button,.cw-primary{background:#be151d;color:#fff;border:1px solid #e94850}
+.cw-secondary{background:#17181d;color:#fff;border:1px solid #86868b}
+.cw-finish button{background:transparent;border:1px solid #aaa}
+.cw-copy{display:grid;gap:12px}
+.cw-copy h1{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;font-size:clamp(2.6rem,6vw,5rem);line-height:.94;margin:0;color:#fff}
+.cw-copy h1 span{color:#ff4c53}
+.cw-copy p{margin:0;color:#e4e4e7;line-height:1.5}
+.cw-copy .cw-note{font-size:.78rem;color:#c4c4ca}
+.cw-home{color:#fff;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+.cw-unavailable{height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:20px;text-align:center}
+.cpr-watch :focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:700px){.cw-grid{grid-template-columns:minmax(0,1fr);gap:18px}.cw-video{max-width:340px;max-height:58svh}.cw-brand{margin-bottom:12px}.cw-copy{gap:10px}}
